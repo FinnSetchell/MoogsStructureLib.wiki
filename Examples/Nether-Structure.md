@@ -322,13 +322,13 @@ For expanding Nether structures:
 Now that you understand Nether structures:
 
 1. **[Complex Structure Example](Complex-Structure)** - Large expanding structures
-2. **[Advanced Topics](../Advanced-Topics)** - More advanced features
-3. **[Structure Files](../Structure-Files)** - Complete reference
+2. **[Advanced Topics](Advanced-Topics)** - More advanced features
+3. **[Structure Files](Structure-Files)** - Complete reference
 
 ---
 
 **See Also:**
-- [Structure Files](../Structure-Files) - Nether-specific fields
-- [Template Pools](../Template-Pools) - Pool system (same for Nether)
-- [Placement Systems](../Placement-Systems) - Placement configuration
+- [Structure Files](Structure-Files) - Nether-specific fields
+- [Template Pools](Template-Pools) - Pool system (same for Nether)
+- [Placement Systems](Placement-Systems) - Placement configuration
 

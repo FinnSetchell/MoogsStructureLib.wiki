@@ -241,7 +241,7 @@ Now that you understand simple structures:
 ---
 
 **See Also:**
-- [Getting Started](../Getting-Started) - Basics overview
-- [Structure Files](../Structure-Files) - Complete structure reference
-- [Template Pools](../Template-Pools) - Pool system details
+- [Getting Started](Getting-Started) - Basics overview
+- [Structure Files](Structure-Files) - Complete structure reference
+- [Template Pools](Template-Pools) - Pool system details
 

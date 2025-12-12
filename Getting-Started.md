@@ -176,7 +176,7 @@ Now that you understand the basics:
 5. **[NBT Files](NBT-Files)** - How to create and organize structure files
 
 Or jump straight to examples:
-- **[Simple Structure Example](Examples/Simple-Structure)** - Detailed walkthrough of the Cart structure
+- **[Simple Structure Example](Simple-Structure)** - Detailed walkthrough of the Cart structure
 
 ## Common Mistakes to Avoid
 

@@ -35,10 +35,10 @@ Moogs Structure Lib is a library mod that provides flexible, data-driven structu
 - **[Advanced Topics](Advanced-Topics)** - Advanced features and placement modifiers
 
 ### Examples
-- **[Simple Structure Example](Examples/Simple-Structure)** - Cart structure walkthrough
-- **[Jigsaw Structure Example](Examples/Jigsaw-Structure)** - Barn structure with jigsaw connections
-- **[Nether Structure Example](Examples/Nether-Structure)** - Nether Devil structure
-- **[Complex Structure Example](Examples/Complex-Structure)** - Large structures like Cathedral
+- **[Simple Structure Example](Simple-Structure)** - Cart structure walkthrough
+- **[Jigsaw Structure Example](Jigsaw-Structure)** - Barn structure with jigsaw connections
+- **[Nether Structure Example](Nether-Structure)** - Nether Devil structure
+- **[Complex Structure Example](Complex-Structure)** - Large structures like Cathedral
 
 ## Structure Generation Overview
 
