@@ -23,6 +23,7 @@
 - [super_gravity](super_gravity_processor)
 
 **Advanced**
+- [versioned_single_pool_element](versioned_single_pool_element)
 - [Advanced Topics](Advanced-Topics)
 
 **Examples**
