@@ -109,7 +109,7 @@ Let's look at a complete, simple example from MoogsVoyagerStructures - the Cart 
 ```
 
 **What this does:**
-- `name`: Unique identifier for this pool
+- `name`: Ignored. Pools are identified by their file path, not this field
 - `fallback`: What to use if pool fails (usually `minecraft:empty`)
 - `elements`: Array of structure pieces
   - `weight`: Selection weight (higher = more likely)

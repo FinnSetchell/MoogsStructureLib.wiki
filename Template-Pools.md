@@ -41,14 +41,6 @@ Every template pool JSON has this structure:
 
 ## Required Fields
 
-### `name`
-**Type:** Resource Location (String)  
-**Example:** `"mvs:cart/start_pool"`
-
-Unique identifier for this pool. Must match the reference used in structure JSON files.
-
-**Important:** The `name` field should match the file path. For `data/mvs/worldgen/template_pool/carts/cart/start_pool.json`, use `"mvs:cart/start_pool"` or `"mvs:carts/cart/start_pool"` depending on your naming convention.
-
 ### `fallback`
 **Type:** Resource Location (String)  
 **Example:** `"minecraft:empty"`
@@ -60,6 +52,16 @@ What to use if this pool fails or has no valid elements. Usually `"minecraft:emp
 **Example:** See below
 
 Array of structure pieces that can be selected. Each element has a weight that determines selection probability.
+
+## The name field
+
+**Type:** Resource Location (String)  
+**Example:** `"mvs:cart/start_pool"`
+
+Ignored. Minecraft identifies a pool by its file path, not by this field, and the pool format has no `name` key at all. Most existing pools carry one out of habit and it does no harm, but it is not what makes a pool findable and changing it changes nothing.
+
+A pool at `data/mvs/worldgen/template_pool/carts/cart/start_pool.json` is referenced as `mvs:carts/cart/start_pool`, whatever `name` says.
+
 
 ## Element Structure
 
