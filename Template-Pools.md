@@ -107,7 +107,7 @@ How the structure aligns with terrain:
 
 Type of pool element:
 - `"minecraft:single_pool_element"` - Standard single structure piece
-- `"moogs_structures:version_aware_single_pool_element"` - Version-aware element (see Advanced Topics)
+- `"moogs_structures:versioned_single_pool_element"` - Version-aware element (see [versioned_single_pool_element](versioned_single_pool_element))
 
 ## Simple Pool Example
 
@@ -357,7 +357,7 @@ For structures that need different NBT files per Minecraft version, use:
 
 ```json
 {
-  "element_type": "moogs_structures:version_aware_single_pool_element",
+  "element_type": "moogs_structures:versioned_single_pool_element",
   "location": "mvs:structure/default",
   "locations": {
     "1.21.5-1.21.10": "mvs:structure/new_version",
