@@ -33,7 +33,7 @@ The structure type identifier. Determines which structure system to use.
 Reference to the template pool that defines which structure pieces to use. Must match a pool defined in `worldgen/template_pool/`.
 
 ### `size`
-**Type:** Integer (0-30)  
+**Type:** Integer (0-128)  
 **Example:** `1`
 
 The jigsaw generation size. Controls how many times the structure can expand
@@ -123,7 +123,7 @@ If not specified, uses the `start_height` value directly.
 **Default:** `false`  
 **Example:** `true`
 
-Prevents the structure from spawning if the center chunk contains liquid (water/lava).
+Prevents the structure from spawning if there is liquid at the sampled point. It checks a single column at the middle of the start chunk, not the whole chunk.
 
 ### `terrain_height_radius_check`
 **Type:** Integer (1-100)  
@@ -131,8 +131,8 @@ Prevents the structure from spawning if the center chunk contains liquid (water/
 
 Checks terrain height in a radius around the structure. Used with `allowed_terrain_height_range` or `y_allowance`.
 
-- `1`: Checks only the center chunk
-- Higher values: Checks more chunks around the structure
+- `1`: Checks a 3x3 chunk area (one chunk out in each direction)
+- Higher values: Checks further out
 
 ### `allowed_terrain_height_range`
 **Type:** Integer (1-1000)  
@@ -177,7 +177,7 @@ Useful for large jigsaw structures like mineshafts or cathedrals.
 **Type:** Array of Resource Locations  
 **Example:** `["mvs:cathedral/special_pool"]`
 
-List of template pools that can ignore structure boundaries. Allows certain pools to extend beyond normal limits.
+Lets pieces drawn from a pool’s `fallback` ignore the structure boundary and overlap other pieces. The ids listed are matched against a pool’s `fallback` field, not against the pool a jigsaw points at, so listing a target pool does nothing.
 
 ### `burying_type`
 **Type:** String  
@@ -195,8 +195,8 @@ Useful for structures that should be partially buried or adapt to terrain.
 **Example:** `"ignore_waterlogging"`
 
 How to handle liquids in the structure. Options:
-- `"ignore_waterlogging"` - Ignores waterlogging (default)
-- Other options depend on Minecraft version
+- `"apply_waterlogging"` - Waterlogs blocks placed in water. This is the default when the field is omitted
+- `"ignore_waterlogging"` - Leaves blocks dry
 
 ### `terrain_adaptation`
 **Type:** String  
@@ -213,6 +213,8 @@ How the structure adapts to terrain. Common values:
 
 These fields are only available for `moogs_structures:moogs_structures_generic_nether_jigsaw_structure`:
 
+Note that the reverse is also true: `project_start_to_heightmap`, `terrain_height_radius_check`, `allowed_terrain_height_range` and `burying_type` are **not** read by the nether type. Writing them there produces no error and no effect. See [Nether jigsaw structures](Nether-Jigsaw-Structure).
+
 ### `land_search_direction`
 **Type:** String  
 **Required for Nether structures  
@@ -221,8 +223,9 @@ These fields are only available for `moogs_structures:moogs_structures_generic_n
 Which direction to search for valid placement:
 - `"HIGHEST_LAND"` - Places on highest solid block
 - `"LOWEST_LAND"` - Places on lowest solid block
+- `"FIXED_HEIGHT"` - Skips the search and places at `start_height`
 
-Optimized for Nether's complex terrain.
+Optimized for Nether terrain. Values are uppercase and case sensitive.
 
 ### `ledge_offset_y`
 **Type:** Integer (0-100)  
@@ -318,10 +321,7 @@ Y offset when placing on ledges. Adjusts structure position relative to found la
   "size": 1,
   "biomes": "#mvs:has_structure/nether_biomes",
   "land_search_direction": "HIGHEST_LAND",
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "cannot_spawn_in_liquid": true,
-  "terrain_height_radius_check": 2,
-  "allowed_terrain_height_range": 1,
   "step": "surface_structures",
   "terrain_adaptation": "beard_thin",
   "start_height": {
