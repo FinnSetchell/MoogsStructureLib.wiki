@@ -61,7 +61,7 @@ Each piece contains jigsaw blocks that connect to other pieces:
 - Special rooms connect back to corridors
 
 **Jigsaw Block Setup:**
-- **Name**: Pool to connect to (e.g., `mvs:cathedral/corridor`)
+- **Target Pool**: Pool to draw the connecting piece from (e.g., `mvs:cathedral/corridor`)
 - **Target**: Jigsaw block name in target pieces (e.g., `cathedral_corridor`)
 
 ## Step 2: Create Multiple Template Pools
@@ -199,7 +199,7 @@ Each piece contains jigsaw blocks that connect to other pieces:
 **What this does:**
 - Allows structure to expand up to 17 jigsaw connections
 - Creates large, complex structures
-- Higher values = larger structures (max 30)
+- Higher values allow more expansion (max 128). This is branching depth from the start piece, not a piece count
 
 #### Maximum Distance Limit
 
@@ -300,11 +300,11 @@ Each piece contains jigsaw blocks that connect to other pieces:
 
 ### Rare Structure Placement
 
-**Spacing:** `105` chunks (~1680 blocks)
+**Spacing:** `105`, scaling to 173 chunks (~2768 blocks)
 - Very rare structure
 - High spacing = uncommon spawns
 
-**Separation:** `98` chunks (~1568 blocks)
+**Separation:** `98`, scaling to 162 chunks (~2592 blocks)
 - High separation = far apart
 - Prevents multiple cathedrals nearby
 
@@ -404,7 +404,7 @@ For decorative elements that can extend beyond limits:
 }
 ```
 
-Allows decorative pools to extend beyond `max_distance_from_center`.
+Lets pieces from a pool’s `fallback` ignore the boundary and overlap other pieces. Matched against `fallback` ids, not target pools.
 
 ## Advanced: Multiple Structure Variants
 
@@ -447,7 +447,7 @@ Ruined cathedrals spawn 1/3 as often as regular cathedrals.
 | Pools | 1 | Multiple |
 | Jigsaw | None | Extensive |
 | Spawn Overrides | None | Custom entities |
-| Spacing | 34 chunks | 105 chunks |
+| Spacing | 34 (56 effective) | 105 (173 effective) |
 | Min Distance | None | 1000 blocks |
 
 ## Next Steps

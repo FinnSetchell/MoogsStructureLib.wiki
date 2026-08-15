@@ -186,13 +186,13 @@ For jigsaw structures, pools connect via **jigsaw blocks** in the NBT files. Her
 ### Jigsaw Block Format
 
 Jigsaw blocks in your NBT files have two properties:
-- **Name** - The pool to connect to (e.g., `"mvs:mineshaft/straight"`)
-- **Target** - The jigsaw block name in the target piece (e.g., `"mineshaft_entrance"`)
+- **Target Pool** - The pool to draw the connecting piece from (e.g., `"mvs:mineshaft/straight"`). Called `pool` in NBT
+- **Target** - The Name of the jigsaw in the connecting piece to line up with (e.g., `"mineshaft_entrance"`)
 
-**Example:** A jigsaw block with name `"mvs:mineshaft/straight"` and target `"mineshaft_entrance"` will:
+**Example:** A jigsaw block with target pool `"mvs:mineshaft/straight"` and target `"mineshaft_entrance"` will:
 1. Look for pool `mvs:mineshaft/straight`
 2. Select a piece from that pool
-3. Connect it to any jigsaw block named `"mineshaft_entrance"` in the selected piece
+3. Connect it to any jigsaw block whose Name is `"mineshaft_entrance"` in the selected piece
 
 ### Start Pool Example
 

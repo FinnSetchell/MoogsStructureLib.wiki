@@ -132,8 +132,8 @@ data/mvs/
 - **`placement`**: Placement configuration
   - **`type`**: `"moogs_structures:advanced_random_spread"` - Uses advanced random spread
   - **`salt`**: `203698201` - Unique identifier (use random large number)
-  - **`spacing`**: `34` - Average 34 chunks (~544 blocks) between attempts
-  - **`separation`**: `26` - Minimum 26 chunks (~416 blocks) between structures
+  - **`spacing`**: `34` - scales to 56 chunks (~896 blocks) between attempts
+  - **`separation`**: `26` - scales to 43 chunks (~688 blocks) between structures
 
 **Important:** `spacing` (34) must be greater than `separation` (26)!
 

@@ -36,7 +36,7 @@ data/mvs/
 2. **Add Jigsaw Blocks** where you want connections:
    - Place jigsaw blocks at connection points
    - Set jigsaw block properties:
-     - **Name**: Pool to connect to (e.g., `mvs:barn/side_pool`)
+     - **Target Pool**: Pool to draw the connecting piece from (e.g., `mvs:barn/side_pool`)
      - **Target**: Jigsaw block name in target pieces (e.g., `barn_side`)
      - **Joint**: `rollable` (usually)
 3. Save as `barn.nbt`
@@ -216,8 +216,8 @@ Jigsaw blocks in the main barn would reference `mvs:barn/side_pool` to connect t
 - **`placement`**: Advanced random spread
   - **`salt`**: Unique identifier
   - **`super_exclusion_zone`**: Avoids common structures
-  - **`spacing`**: 31 chunks average distance
-  - **`separation`**: 26 chunks minimum distance
+  - **`spacing`**: 31, scaling to 51 chunks average distance
+  - **`separation`**: 26, scaling to 43 chunks minimum distance
 
 ## How Jigsaw Expansion Works
 

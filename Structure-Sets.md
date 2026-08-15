@@ -93,8 +93,8 @@ See [Placement Systems](Placement-Systems) for complete placement documentation.
 This structure set:
 - Contains one structure (`mvs:cart`)
 - Uses advanced random spread placement
-- Spawns approximately every 34 chunks
-- Keeps at least 26 chunks between instances
+- Spawns approximately every 56 chunks (34 scaled by 1.65)
+- Keeps at least 43 chunks between instances (26 scaled by 1.65)
 
 ## Multiple Structures Example
 
@@ -177,8 +177,8 @@ The `super_exclusion_zone` prevents barns from spawning within 3 chunks of any s
 ```
 
 This structure set:
-- Spawns very rarely (112 chunks spacing ≈ 1792 blocks)
-- Requires at least 800 blocks from world spawn
+- Spawns very rarely (112 scales to 185 chunks ≈ 2960 blocks)
+- Requires at least 800 blocks from the world origin (0, 0), which is not necessarily the world spawn point
 - Creates a rare, distant structure
 
 ## Complex Structure: Cathedral
@@ -204,8 +204,8 @@ This structure set:
 ```
 
 Large, rare structures often use:
-- High spacing values (105 chunks ≈ 1680 blocks)
-- High separation (98 chunks ≈ 1568 blocks)
+- High spacing values (105 scales to 173 chunks ≈ 2768 blocks)
+- High separation (98 scales to 162 chunks ≈ 2592 blocks)
 - Minimum distance from spawn (1000 blocks)
 
 ## Nether Structure: Nether Devil
@@ -230,8 +230,8 @@ Large, rare structures often use:
 ```
 
 Nether structures typically use:
-- Moderate spacing (64 chunks ≈ 1024 blocks)
-- Lower separation (16 chunks ≈ 256 blocks)
+- Moderate spacing (64 scales to 106 chunks ≈ 1696 blocks)
+- Lower separation (16 scales to 26 chunks ≈ 416 blocks)
 - No exclusion zones (Nether is less crowded)
 
 ## Understanding Placement Values
