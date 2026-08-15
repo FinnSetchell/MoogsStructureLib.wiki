@@ -2,7 +2,9 @@
 
 Equips armor stands as a structure is placed, rolling one armor set per stand from a weighted list. Use it when you want varied guards or dressed stands across placements without saving a separate NBT for each loadout.
 
-Built on MSL's entity processor framework, which is ported and adapted from [YUNG's API](https://github.com/YUNG-GANG/YUNGs-API).
+Built on MSL's [entity processor framework](Entity-Processor-Framework), which is ported and adapted from [YUNG's API](https://github.com/YUNG-GANG/YUNGs-API).
+
+> **Fabric only at the moment.** On NeoForge this processor silently does nothing and armor stands generate unequipped. The datapack side is fine, so a structure authored for it will work once that is fixed. See [entity processor framework](Entity-Processor-Framework) for detail.
 
 ## Minimal example
 
