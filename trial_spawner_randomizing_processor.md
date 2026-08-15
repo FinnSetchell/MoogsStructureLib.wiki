@@ -1,6 +1,6 @@
 # trial_spawner_randomizing_processor
 
-Points a placed trial spawner at a trial spawner config, and clears the runtime state left over from the build world so every placement starts fresh. Use it when you want trial spawners in your own structures without hand-editing block entity NBT, or when several structures should share one mob and loot setup.
+Points a placed trial spawner at a trial spawner config, and clears the runtime state left over from the build world so every placement starts fresh.
 
 ## Minimal example
 
@@ -21,7 +21,7 @@ Points a placed trial spawner at a trial spawner config, and clears the runtime 
 
 ## The config files
 
-The configs are vanilla trial spawner configs, not an MSL format. They live at `data/<namespace>/trial_spawner/<path>.json`, so `mmr:desert_mineshaft/normal` resolves to `data/mmr/trial_spawner/desert_mineshaft/normal.json`:
+The configs are vanilla trial spawner configs, not an MSL format. See the [minecraft wiki](https://minecraft.wiki/w/Trial_spawner_configuration). They live at `data/<namespace>/trial_spawner/<path>.json`, so `mmr:desert_mineshaft/normal` resolves to `data/mmr/trial_spawner/desert_mineshaft/normal.json`:
 
 ```json
 {
