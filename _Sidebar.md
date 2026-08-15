@@ -26,6 +26,8 @@
 - [versioned_single_pool_element](versioned_single_pool_element)
 - [Nether jigsaw structures](Nether-Jigsaw-Structure)
 - [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation)
+- [Entity processor framework](Entity-Processor-Framework)
+- [Debug commands](Debug-Commands)
 - [Advanced Topics](Advanced-Topics)
 
 **Examples**
