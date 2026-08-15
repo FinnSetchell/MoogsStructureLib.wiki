@@ -77,10 +77,7 @@ Same as overworld structures - no special requirements for Nether.
   "size": 1,
   "biomes": "#mvs:has_structure/nether_biomes",
   "land_search_direction": "HIGHEST_LAND",
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "cannot_spawn_in_liquid": true,
-  "terrain_height_radius_check": 2,
-  "allowed_terrain_height_range": 1,
   "step": "surface_structures",
   "terrain_adaptation": "beard_thin",
   "start_height": {
@@ -138,20 +135,6 @@ Same as overworld structures - no special requirements for Nether.
 }
 ```
 
-#### Terrain Height Checks
-
-```json
-{
-  "terrain_height_radius_check": 2,
-  "allowed_terrain_height_range": 1
-}
-```
-
-**Nether-specific:**
-- Checks 2 chunks radius (Nether is more variable)
-- Only 1 block height difference allowed (very strict)
-- Prevents spawning on uneven Nether terrain
-
 ### Optional: Ledge Offset
 
 You can add a Y offset for ledge placement:
@@ -171,9 +154,9 @@ Adjusts structure position by 5 blocks when placing on ledges.
 - **`size`**: `1` - Simple structure
 - **`biomes`**: Nether biome tag
 - **`land_search_direction`**: `"HIGHEST_LAND"` - Finds highest solid block
-- **`terrain_height_radius_check`**: `2` - Check 2 chunks
-- **`allowed_terrain_height_range`**: `1` - Very flat terrain only
 - Other fields similar to overworld
+
+Note that the terrain flatness fields (`terrain_height_radius_check`, `allowed_terrain_height_range`) and `project_start_to_heightmap` are not read by the nether structure type. See [Nether jigsaw structures](Nether-Jigsaw-Structure) for the full field reference.
 
 ## Step 4: Create the Structure Set
 
@@ -255,25 +238,14 @@ Nether structures use special algorithms:
 **Check:**
 - Using correct structure type (`moogs_structures_generic_nether_jigsaw_structure`)
 - Nether biome tags are correct
-- Terrain height restrictions aren't too strict
 - Structure set is configured correctly
 
 ### Spawning in Wrong Locations
 
 **Solutions:**
-- Adjust `land_search_direction` (try LOWEST_LAND)
-- Modify `terrain_height_radius_check` and `allowed_terrain_height_range`
+- Adjust `land_search_direction` (try LOWEST_LAND, or FIXED_HEIGHT to pin it to a set Y)
 - Add `ledge_offset_y` for better positioning
-
-### Too Strict Terrain Checks
-
-**Solution:** Increase `allowed_terrain_height_range`:
-
-```json
-{
-  "allowed_terrain_height_range": 3
-}
-```
+- Use `y_allowance` to keep it within a height range
 
 ## Advanced: Nether Jigsaw Structures
 
