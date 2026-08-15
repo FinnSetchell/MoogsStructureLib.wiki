@@ -19,6 +19,8 @@ Supports Minecraft 1.20 through 26.2. Declare MSL as a dependency in your mod's 
 
 Note that `structure/` for NBT files is a different folder from `worldgen/structure/` for the JSON.
 
+Those paths are for 1.21 and later. On 1.20 the data folders are plural, so NBT files go in `data/<ns>/structures/`.
+
 ## What MSL adds
 
 - **[Structure Processors](Structure-Processors)** - ten processors covering spawners, vaults, armor stands, fluids, terrain settling and weathering

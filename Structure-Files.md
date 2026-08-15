@@ -209,12 +209,6 @@ How the structure adapts to terrain. Common values:
 - `"encapsulate"` - Encapsulation adaptation
 - `"bury"` - Bury adaptation
 
-### `dimension_padding`
-**Type:** Integer  
-**Example:** `10`
-
-Padding around the structure in blocks. Prevents other structures from spawning too close.
-
 ## Nether-Specific Fields
 
 These fields are only available for `moogs_structures:moogs_structures_generic_nether_jigsaw_structure`:
@@ -369,7 +363,6 @@ Y offset when placing on ledges. Adjusts structure position relative to found la
   "terrain_height_radius_check": 1,
   "allowed_terrain_height_range": 2,
   "liquid_settings": "ignore_waterlogging",
-  "dimension_padding": 10,
   "biomes": "#mvs:has_structure/taiga_biomes",
   "step": "underground_structures",
   "terrain_adaptation": "none",

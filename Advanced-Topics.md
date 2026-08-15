@@ -67,7 +67,7 @@ Restricts structure placement to specific Y coordinate ranges:
 
 ### Pools That Ignore Boundaries
 
-Allows specific pools to extend beyond normal structure boundaries:
+Lets pieces drawn from a pool's `fallback` extend past the structure's normal boundary:
 
 ```json
 {
@@ -78,7 +78,9 @@ Allows specific pools to extend beyond normal structure boundaries:
 }
 ```
 
-**Use case:** Decorative elements or special features that can extend beyond main structure limits.
+**Important:** the ids you list here are matched against a pool's `fallback` field, not against the pool a jigsaw block points at. Listing a target pool has no effect. See [Nether jigsaw structures](Nether-Jigsaw-Structure) for detail.
+
+**Use case:** end caps and wall fillers that are allowed to clip past the structure's limits.
 
 ### Max Distance From Center
 
@@ -164,8 +166,8 @@ Controls how liquids are handled in structures:
 ```
 
 **Options:**
-- `"ignore_waterlogging"` - Ignores waterlogging (default)
-- Other options depend on Minecraft version
+- `"apply_waterlogging"` - Waterlogs blocks placed in water. This is the default when the field is omitted.
+- `"ignore_waterlogging"` - Leaves blocks dry
 
 **Use case:** Underwater structures, structures near water.
 
@@ -266,7 +268,6 @@ For large expanding structures like mineshafts:
   "terrain_height_radius_check": 1,
   "allowed_terrain_height_range": 2,
   "liquid_settings": "ignore_waterlogging",
-  "dimension_padding": 10,
   "biomes": "#mvs:has_structure/taiga_biomes",
   "step": "underground_structures",
   "terrain_adaptation": "none",
@@ -280,7 +281,6 @@ For large expanding structures like mineshafts:
 **Key settings:**
 - High `size` (10) for expansion
 - `max_distance_from_center` to limit growth
-- `dimension_padding` to prevent overlap
 - `step: "underground_structures"` for underground
 - `terrain_adaptation: "none"` for precise placement
 
@@ -296,10 +296,7 @@ Nether structures use special structure type:
   "biomes": "#mvs:has_structure/nether_biomes",
   "land_search_direction": "HIGHEST_LAND",
   "ledge_offset_y": 5,
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "cannot_spawn_in_liquid": true,
-  "terrain_height_radius_check": 2,
-  "allowed_terrain_height_range": 1,
   "step": "surface_structures",
   "terrain_adaptation": "beard_thin",
   "start_height": {

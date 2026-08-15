@@ -8,7 +8,7 @@ The Nether Devil structure demonstrates:
 - Nether-specific structure type
 - Land search direction
 - Nether biome configuration
-- Terrain height checks for Nether
+- Land search direction options
 
 ## File Structure
 
@@ -110,6 +110,7 @@ Same as overworld structures - no special requirements for Nether.
 **Options:**
 - `"HIGHEST_LAND"` - Places on highest solid block (most common)
 - `"LOWEST_LAND"` - Places on lowest solid block
+- `"FIXED_HEIGHT"` - Skips the search and places at `start_height`
 
 **Why:** Nether terrain is complex with many ledges and platforms. Land search finds the best placement location.
 
@@ -181,11 +182,11 @@ Note that the terrain flatness fields (`terrain_height_radius_check`, `allowed_t
 
 ### Nether Placement Characteristics
 
-**Spacing:** `64` chunks (~1024 blocks)
+**Spacing:** `64` becomes ~106 chunks (~1700 blocks)
 - Nether structures often use moderate spacing
 - Nether is less crowded than overworld
 
-**Separation:** `16` chunks (~256 blocks)
+**Separation:** `16` becomes ~26 chunks (~420 blocks)
 - Lower separation than overworld
 - Nether has more space
 
@@ -198,17 +199,16 @@ Note that the terrain flatness fields (`terrain_height_radius_check`, `allowed_t
 - **`structures`**: Single Nether Devil structure
 - **`placement`**: Standard advanced random spread
   - **`salt`**: Unique identifier
-  - **`spacing`**: 64 chunks (moderate for Nether)
-  - **`separation`**: 16 chunks (lower than overworld)
+  - **`spacing`**: 64, scaled to ~106 chunks
+  - **`separation`**: 16, scaled to ~26 chunks
 
 ## How Nether Placement Works
 
 Nether structures use special algorithms:
 
-1. **Land Search** finds highest/lowest solid block
-2. **Terrain Check** verifies flat enough terrain
-3. **Placement** adjusts for Nether's vertical nature
-4. **Structure Spawns** on suitable ledge/platform
+1. **Land Search** scans the terrain column for a place to sit
+2. **Placement** adjusts for the Nether's vertical nature
+3. **Structure Spawns** on a suitable ledge or platform
 
 ### Land Search Process
 
@@ -217,6 +217,7 @@ Nether structures use special algorithms:
 2. Land search algorithm scans area:
    - HIGHEST_LAND: Finds highest solid block
    - LOWEST_LAND: Finds lowest solid block
+   - FIXED_HEIGHT: Uses start_height directly
 3. Structure placed at found location
 4. Ledge offset applied if specified
 ```
@@ -274,9 +275,9 @@ For expanding Nether structures:
 | Feature | Overworld | Nether |
 |---------|-----------|--------|
 | Structure Type | `moogs_structures_generic_jigsaw_structure` | `moogs_structures_generic_nether_jigsaw_structure` |
-| Land Search | Not available | `HIGHEST_LAND` or `LOWEST_LAND` |
+| Land Search | Not available | `HIGHEST_LAND`, `LOWEST_LAND` or `FIXED_HEIGHT` |
 | Ledge Offset | Not available | `ledge_offset_y` (optional) |
-| Terrain Checks | Standard | Often stricter |
+| Terrain Checks | Standard | Not available |
 | Spacing | Varies | Often moderate |
 | Exclusion Zones | Common | Rare |
 
@@ -284,7 +285,7 @@ For expanding Nether structures:
 
 1. **Use Nether Structure Type** - Always use `moogs_structures_generic_nether_jigsaw_structure`
 2. **Choose Land Search** - `HIGHEST_LAND` for platforms, `LOWEST_LAND` for ground
-3. **Strict Terrain Checks** - Nether terrain is variable, be selective
+3. **Pin the height when it matters** - use FIXED_HEIGHT for structures that need a set Y
 4. **Test Thoroughly** - Nether placement can be unpredictable
 5. **Account for Lava** - Use `cannot_spawn_in_liquid: true`
 6. **Consider Vertical Space** - Nether is tall, structures can be vertical
