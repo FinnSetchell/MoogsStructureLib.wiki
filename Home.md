@@ -1,65 +1,37 @@
-# Moogs Structure Lib Wiki
+# Moogs Structure Lib
 
-Welcome to the Moogs Structure Lib documentation! This wiki will guide you through creating custom structures for Minecraft 1.21+ using Moogs Structure Lib.
+Moogs Structure Lib (MSL) is a library mod for building custom structures from datapacks or mods. It extends vanilla jigsaw generation with extra structure types, more placement control, and a set of structure processors that handle things vanilla cannot: filling spawners and vaults, equipping armor stands, sealing a build against lava, settling pieces onto uneven ground.
 
-## What is Moogs Structure Lib?
+Supports Minecraft 1.20 through 26.2. Declare MSL as a dependency in your mod's metadata, or ship it alongside your datapack.
 
-Moogs Structure Lib is a library mod that provides flexible, data-driven structure generation systems for Minecraft. It extends vanilla structure generation with advanced features like:
+## Start here
 
-- Enhanced placement systems with exclusion zones
-- Advanced terrain adaptation and height controls
-- Nether-specific structure generation
-- Version-aware structure templates
-- And much more!
+[Getting Started](Getting-Started) walks through the four files a structure needs.
 
-## Prerequisites
+## The four files
 
-- Minecraft 1.21 or higher
-- Moogs Structure Lib installed (as a mod dependency or in your modpack)
-- Basic understanding of JSON files
-- Familiarity with Minecraft's datapack structure (helpful but not required)
+| File | Location | What it does |
+|---|---|---|
+| Structure | `data/<ns>/worldgen/structure/` | What the structure is, and which biomes it may spawn in |
+| Template pool | `data/<ns>/worldgen/template_pool/` | Which pieces it uses and how they connect |
+| Structure set | `data/<ns>/worldgen/structure_set/` | How often it spawns and how far apart |
+| NBT files | `data/<ns>/structure/` | The saved pieces themselves |
 
-## Quick Navigation
+Note that `structure/` for NBT files is a different folder from `worldgen/structure/` for the JSON.
 
-### Getting Started
-- **[Getting Started](Getting-Started)** - Start here! Learn the basics and create your first structure.
+## What MSL adds
 
-### Core Concepts
-- **[Structure Files](Structure-Files)** - Complete reference for structure JSON files
-- **[Template Pools](Template-Pools)** - Understanding how template pools work
-- **[Structure Sets](Structure-Sets)** - Grouping structures with placement rules
-- **[Placement Systems](Placement-Systems)** - Advanced placement configuration
-- **[NBT Files](NBT-Files)** - Where and how to place your structure files
+- **[Structure Processors](Structure-Processors)** - ten processors covering spawners, vaults, armor stands, fluids, terrain settling and weathering
+- **[Placement Systems](Placement-Systems)** - spread and exclusion control beyond vanilla
+- **[Advanced Topics](Advanced-Topics)** - version-aware pool elements and other options
 
-### Advanced Topics
-- **[Advanced Topics](Advanced-Topics)** - Advanced features and placement modifiers
+## Examples
 
-### Examples
-- **[Simple Structure Example](Simple-Structure)** - Cart structure walkthrough
-- **[Jigsaw Structure Example](Jigsaw-Structure)** - Barn structure with jigsaw connections
-- **[Nether Structure Example](Nether-Structure)** - Nether Devil structure
-- **[Complex Structure Example](Complex-Structure)** - Large structures like Cathedral
+Worked examples, taken from [MoogsVoyagerStructures](https://github.com/Moog-s-Mods/MoogsVoyagerStructures):
 
-## Structure Generation Overview
+[Simple](Simple-Structure) &middot; [Jigsaw](Jigsaw-Structure) &middot; [Nether](Nether-Structure) &middot; [Complex](Complex-Structure)
 
-To generate a structure in Minecraft, you need four main components:
+## Getting help
 
-1. **Structure JSON** (`data/<namespace>/worldgen/structure/`) - Defines the structure type and properties
-2. **Template Pool JSON** (`data/<namespace>/worldgen/template_pool/`) - Defines which structure pieces to use
-3. **Structure Set JSON** (`data/<namespace>/worldgen/structure_set/`) - Defines where and how often structures spawn
-4. **NBT Structure Files** (`data/<namespace>/structure/`) - The actual structure data files
-
-## Examples Used
-
-Throughout this wiki, we use examples from **[MoogsVoyagerStructures](https://github.com/FinnSetchell/MoogsVanillaStructuresV2)** (MVS).
-
-## Getting Help
-
-- Join the [Discord server](https://discord.gg/S5nffJbuvA) for support
-- Check the [GitHub repository](https://github.com/FinnSetchell/MoogsStructureLib) for issues and updates
-- Review the examples in this wiki for common patterns
-
----
-
-**Ready to start?** Head over to [Getting Started](Getting-Started) to create your first structure!
-
+- [Discord](https://discord.gg/S5nffJbuvA)
+- [Issues on GitHub](https://github.com/FinnSetchell/MoogsStructureLib/issues)
