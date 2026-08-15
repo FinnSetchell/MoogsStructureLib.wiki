@@ -87,11 +87,13 @@ Spawn frequency multiplier. Lower values reduce spawn chance.
 
 #### `frequency_reduction_method`
 **Type:** String  
-**Example:** `"DEFAULT"`
+**Example:** `"default"`
 
 Algorithm used for frequency reduction. Inherited from vanilla Minecraft's RandomSpreadStructurePlacement.
 
-**Default:** `"DEFAULT"`
+**Options:** `"default"`, `"legacy_type_1"`, `"legacy_type_2"`, `"legacy_type_3"`. Lowercase, and the value is case sensitive.
+
+**Default:** `"default"`
 
 **Note:** This is an advanced feature. Most users should use the default value.
 
@@ -133,7 +135,7 @@ Enhanced exclusion zone unique to Moogs Structure Lib. More powerful than standa
 **Fields:**
 - `other_set` - Structure set tag or array of structure sets to avoid
 - `chunk_count` - Exclusion radius in chunks
-- `allowed_chunk_count` - Optional override for allowed distance
+- `allowed_chunk_count` - Currently has no effect
 
 **Example from MVS:**
 ```json
@@ -150,27 +152,27 @@ Prevents spawning within 3 chunks of any structure in the `#mvs:common_avoid` ta
 **How it works:**
 - Checks if any structure from `other_set` exists within `chunk_count` chunks
 - If found, prevents placement
-- If `allowed_chunk_count` is specified and larger than `chunk_count`, allows placement only if structures exist within `allowed_chunk_count` range
+- `allowed_chunk_count` currently has no effect. Both branches of the check return the same result, so setting it changes nothing
 
 #### `spread_type`
 **Type:** String  
-**Example:** `"LINEAR"`
+**Example:** `"linear"`
 
 Distribution type for structure placement.
 
 **Options:**
-- `"LINEAR"` - Linear distribution (default)
-- `"TRIANGULAR"` - Triangular distribution
+- `"linear"` - Linear distribution (default)
+- `"triangular"` - Triangular distribution
 
-**Default:** `"LINEAR"`
+**Default:** `"linear"`
 
-**Note:** Most users should use `"LINEAR"`. `"TRIANGULAR"` creates a different distribution pattern but is rarely needed.
+**Note:** These values are lowercase and case sensitive. `"LINEAR"` will fail to load. Most authors want `"linear"`.
 
 #### `min_distance_from_world_origin`
 **Type:** Integer (0 to Integer.MAX_VALUE)  
 **Example:** `800`
 
-Minimum distance in blocks from world spawn (0, 0) before structures can spawn. Useful for rare structures that should only appear far from spawn.
+Minimum distance in blocks from the world origin (0, 0) before structures can spawn. Note this is the coordinate origin, not the world spawn point, which may be elsewhere. Useful for rare structures that should only appear far out.
 
 **Example:**
 ```json
@@ -179,7 +181,7 @@ Minimum distance in blocks from world spawn (0, 0) before structures can spawn. 
 }
 ```
 
-Structures will only spawn at least 1000 blocks from spawn.
+Structures will only spawn at least 1000 blocks from the origin.
 
 **Common use cases:**
 - Rare structures (crystals, cathedrals)
@@ -319,11 +321,10 @@ Moogs Structure Lib enhanced exclusion:
 **Behavior:**
 1. Checks for structures in `other_set` within `chunk_count` chunks
 2. If found, prevents placement
-3. If `allowed_chunk_count` is specified:
-   - If structures exist within `allowed_chunk_count` range, allows placement
-   - Otherwise, prevents placement
 
-**Use case:** Allow structures only when other structures are nearby (or prevent when nearby).
+`allowed_chunk_count` has no effect in the current code. Both outcomes of its check are the same, so it neither permits nor blocks anything.
+
+**Use case:** Keep a structure away from another set.
 
 ## Common Patterns
 
