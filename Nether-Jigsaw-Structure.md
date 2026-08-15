@@ -53,7 +53,7 @@ Required, and the values are uppercase. Lowercase is rejected at load.
 
 | Value | Behaviour | What `start_height` means |
 |---|---|---|
-| `HIGHEST_LAND` | Scans down from near the nether roof for the first solid block with air above it. | An offset added to the block it found. |
+| `HIGHEST_LAND` | Scans down from well below the nether roof for the first solid block with air above it. | An offset added to the block it found. |
 | `LOWEST_LAND` | Scans up from just above sea level for the first solid block with clear space above. | An offset added to the block it found. |
 | `FIXED_HEIGHT` | No scan. Places the structure at the height you give. | The absolute world Y of the start piece's lowest layer. |
 

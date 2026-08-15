@@ -13,9 +13,11 @@ Leaving off the argument toggles the flag rather than setting it.
 
 Turns on extra logging for version-aware pool elements. That is currently all it affects: which template a [`versioned_single_pool_element`](versioned_single_pool_element) resolved to, and when no version range matched so it used the fallback instead.
 
-Reach for it when a structure generates the wrong version's piece. Both messages go to the log at info level, not to chat.
+**Timing matters here.** Those messages are written when template pools are decoded, which happens as the world loads, not while you play. Turning the flag on mid-session logs nothing, because the pools have already been read.
 
-Fallback messages are silent by default precisely because a fallback is normal, so you have to opt in to see them.
+In singleplayer you can turn it on, quit to title, and load back in. The flag lives in memory and survives that. On a dedicated server a restart clears the flag before pools are decoded, so there is currently no way to catch these messages there.
+
+Both messages go to the log at info level, not to chat. Fallbacks are silent by default because falling back is normal, so you have to opt in to see them.
 
 ## keepjigsaws
 

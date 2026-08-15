@@ -10,10 +10,12 @@ Ported and adapted from [YUNG's API](https://github.com/YUNG-GANG/YUNGs-API).
 
 ## Writing one
 
-Extend `StructureEntityProcessor` and implement the single method:
+Extend `StructureEntityProcessor` and implement `processEntity`, plus `codec()` as with any other processor:
 
 ```java
 public class MyProcessor extends StructureEntityProcessor {
+    public static final MapCodec<MyProcessor> MAP_CODEC = /* ... */;
+
     @Override
     public StructureTemplate.StructureEntityInfo processEntity(
             ServerLevelAccessor level,
@@ -24,10 +26,15 @@ public class MyProcessor extends StructureEntityProcessor {
             StructurePlaceSettings settings) {
         // return globalInfo unchanged to leave the entity alone
     }
+
+    @Override
+    public MapCodec<MyProcessor> codec() {
+        return MAP_CODEC;
+    }
 }
 ```
 
-Register its codec the same way as a block processor, in the structure processor registry.
+Register the codec in the structure processor registry, the same way as a block processor.
 
 ## The contract
 
