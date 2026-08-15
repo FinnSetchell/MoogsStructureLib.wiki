@@ -24,6 +24,7 @@
 
 **Advanced**
 - [versioned_single_pool_element](versioned_single_pool_element)
+- [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation)
 - [Advanced Topics](Advanced-Topics)
 
 **Examples**
