@@ -27,7 +27,7 @@ data/<namespace>/structure/<path>/<name>.nbt
    - Size: Adjust to fit your structure
 4. **Save the structure** by clicking "Save"
 5. **Export the structure:**
-   - The NBT file is saved to your world's `generated/structures/` folder
+   - The NBT file is saved under your world's `generated/` folder
    - Copy it to your datapack's `data/<namespace>/structure/` folder
 
 ### Structure Block Settings
@@ -49,14 +49,14 @@ data/<namespace>/structure/<path>/<name>.nbt
 After saving in a structure block:
 
 1. Navigate to your world save folder
-2. Go to `generated/structures/<namespace>/<name>.nbt`
+2. Go to `generated/<namespace>/structure/<name>.nbt`
 3. Copy the file to your datapack:
    ```
    data/<namespace>/structure/<name>.nbt
    ```
 
 **Example:**
-- World save: `saves/MyWorld/generated/structures/mvs/cart.nbt`
+- World save: `saves/MyWorld/generated/mvs/structure/cart.nbt`
 - Datapack: `datapacks/my_pack/data/mvs/structure/carts/cart.nbt`
 
 ## Referencing NBT Files in Template Pools
@@ -133,30 +133,33 @@ In your NBT files, place **Jigsaw Blocks** to define connection points:
 
 1. **Place a Jigsaw Block** where you want connections
 2. **Set Jigsaw Block properties:**
-   - **Name:** The pool to connect to (e.g., `mvs:mineshaft/straight`)
-   - **Target:** The jigsaw block name in target pieces (e.g., `mineshaft_entrance`)
+   - **Target Pool:** The pool to draw the connecting piece from (e.g., `mvs:mineshaft/straight`). Stored as `pool` in NBT, and this is the field that picks the pool
+   - **Name:** This jigsaw’s own identifier, which other pieces match against with their Target
+   - **Target:** The Name of the jigsaw in the connecting piece to line up with (e.g., `mineshaft_entrance`)
    - **Joint:** `rollable` or `aligned` (usually `rollable`)
 
 ### Example: Mineshaft
 
 **Entrance piece** (`entrance.nbt`):
 - Contains jigsaw blocks with:
-  - Name: `mvs:mineshaft/straight`
+  - Target Pool: `mvs:mineshaft/straight`
   - Target: `mineshaft_entrance`
 
 **Straight piece** (`straight_1.nbt`):
 - Contains jigsaw blocks with:
-  - Name: `mvs:mineshaft/straight` (connects to more straights)
-  - Target: `mineshaft_entrance` (connects back to entrance)
+  - Target Pool: `mvs:mineshaft/straight` (connects to more straights)
+  - Name: `mineshaft_entrance` (so the entrance’s Target finds it)
 - Also has jigsaw blocks for intersections, dead ends, etc.
 
 ### Jigsaw Block Naming
 
-**Name field:** References the template pool
+**Target Pool field:** References the template pool
 - `mvs:mineshaft/straight` → Pool at `data/mvs/worldgen/template_pool/mineshaft/straight.json`
 
-**Target field:** Matches jigsaw block names in other pieces
-- `mineshaft_entrance` → Jigsaw blocks in other pieces with this name
+**Name field:** This jigsaw’s own identifier. Other pieces point their Target at it.
+
+**Target field:** Matches the Name of jigsaw blocks in other pieces
+- `mineshaft_entrance` → Jigsaw blocks in other pieces named this
 
 ## Version-Aware Structures
 
