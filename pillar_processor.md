@@ -1,6 +1,6 @@
 # pillar_processor
 
-Extends a pillar from a trigger marker block until it reaches solid ground. You place a single marker block in your NBT (say lime stained glass), and at generation time the processor replaces the marker and grows a column of your chosen block down (or up) through air and liquids until it hits terrain. Use it for legs under stilted builds, chains hanging from a ceiling, or arena pillars that meet uneven ground cleanly without you hand-placing every block.
+Extends a pillar from a trigger marker block until it reaches solid ground. You place a single marker block in your NBT (say lime stained glass), and at generation time the processor replaces the marker and grows a column of your chosen block down (or up) through air and liquids until it hits terrain. Use it for legs under stilted builds, chains hanging from a ceiling, or to extend the base of a structure down to the surface.
 
 The pillar logic is ported from [RepurposedStructures](https://github.com/TelepathicGrunt/RepurposedStructures) (TelepathicGrunt). The altitude-aware block randomizer is inspired by [YUNG's API](https://github.com/YUNG-GANG/YUNGs-API).
 
@@ -62,7 +62,7 @@ Probabilities are cumulative bands, not independent chances: two entries at `0.3
 
 - The marker block is consumed. If you leave `original_replaced_block` unset, the marker position becomes that trigger's `replacement`, not air. Use `minecraft:structure_void` if you want the marker gone.
 - `down` is the only direction that stops at terrain. `up` will run the full `pillar_length` unless it hits something solid, so set a sane length.
-- Multiple triggers in one processor share the `pillar_state_randomizer` and other settings. For different behaviour per marker, use multiple `pillar_processor` entries in the list (as the nether arena pillars do).
+- Multiple triggers in one processor share the `pillar_state_randomizer` and other settings. For different behaviour per marker, use multiple `pillar_processor` entries in the list.
 
 ## See also
 
