@@ -51,7 +51,6 @@ One set of files works across the whole range.
 
 ## Gotchas
 
-- **Write decimals with a decimal point.** On 1.21 to 1.21.4 the config JSON is converted to NBT structurally, so `2` and `2.0` produce different tag types. Fields like `simultaneous_mobs` and `total_mobs` want floats, so write `2.0`, not `2`.
 - **The ominous blockstate comes from the build world.** Set `ominous` on the trial spawner when you save the NBT. The processor preserves it and vanilla picks `ominous_config` from there. Supplying `ominous_config` does not by itself make a spawner ominous.
 - **Runtime state is stripped.** Any cooldown or spawn progress baked into the saved NBT is cleared, so a spawner you already triggered in the build world still generates unused.
 - On 1.21 to 1.21.4, a config id that does not resolve logs a warning and leaves that key unwritten rather than failing placement, so a typo shows up as a default-behaving spawner in game rather than an error at load.
