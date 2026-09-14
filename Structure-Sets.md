@@ -67,7 +67,7 @@ Selection weight if multiple structures are in the set. Higher weights are more 
 
 Defines how structures are placed in the world. For Moogs Structure Lib, use `moogs_structures:advanced_random_spread`.
 
-See [Placement Systems](Placement-Systems) for complete placement documentation.
+See [Placement Systems](Placement-Systems) for complete placement documentation, and [Replacing vanilla structures](Replacing-Vanilla-Structures) for the optional `when_replacing` block, which swaps in a second spacing pair while a replacement preset is on.
 
 ## Simple Example: Cart
 

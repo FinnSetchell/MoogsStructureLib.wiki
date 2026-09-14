@@ -23,6 +23,7 @@
 - [super_gravity](super_gravity_processor)
 
 **Advanced**
+- [Replacing vanilla structures](Replacing-Vanilla-Structures)
 - [versioned_single_pool_element](versioned_single_pool_element)
 - [Nether jigsaw structures](Nether-Jigsaw-Structure)
 - [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation)
