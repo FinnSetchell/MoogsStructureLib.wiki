@@ -2,7 +2,7 @@
 
 Moogs Structure Lib (MSL) is a library mod for building custom structures from datapacks or mods. It extends vanilla jigsaw generation with extra structure types, more placement control, and a set of structure processors that handle things vanilla cannot: filling spawners and vaults, equipping armor stands, sealing a build against lava, settling pieces onto uneven ground.
 
-Supports Minecraft 1.20 through 26.2. Declare MSL as a dependency in your mod's metadata, or ship it alongside your datapack.
+Supports Minecraft 1.20 through 26.3. Declare MSL as a dependency in your mod's metadata, or ship it alongside your datapack.
 
 ## Start here
 
