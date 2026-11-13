@@ -32,7 +32,7 @@ Shared with the regular jigsaw structure:
 | `size` | int | yes | | 0 to 128. Branching depth, not a piece count. See below. |
 | `start_height` | height provider | yes | | Meaning depends on `land_search_direction`. |
 | `y_allowance` | object | no | | `min_y_allowed` and `max_y_allowed`, both optional ints. |
-| `cannot_spawn_in_liquid` | bool | no | `false` | |
+| `cannot_spawn_in_liquid` | bool | no | `false` | Skips spots where the structure would end up in lava or water. See below. |
 | `valid_biome_radius_check` | int | no | | 1 to 100. |
 | `max_distance_from_center` | int | no | `80` | 1 to 128. Horizontal half-width the structure may sprawl. |
 | `pools_that_ignore_boundaries` | list | no | `[]` | See gotchas. |
@@ -58,6 +58,12 @@ Required, and the values are uppercase. Lowercase is rejected at load.
 | `FIXED_HEIGHT` | No scan. Places the structure at the height you give. | The absolute world Y of the start piece's lowest layer. |
 
 `FIXED_HEIGHT` is for structures that must sit at a known Y regardless of terrain, like the mega fortress above at Y 19.
+
+When a land search finds no land above the lava sea, the structure drops to sea level (Y 32), on the lava. With
+`cannot_spawn_in_liquid: true` such a spot is skipped instead, and `/locate` moves on to one it can use: the check
+looks for land at the start piece's column, the same search placement makes. With `FIXED_HEIGHT` it skips spots where
+the given height is in lava or water. (MSL 3.5.0. Before, the check read the top of the column, which in the Nether is
+the roof, so it never stopped anything.)
 
 ## Basalt and delta suppression
 

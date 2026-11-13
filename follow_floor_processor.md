@@ -52,7 +52,7 @@ The search starts at the piece's placement height (the bottom of its bounding bo
 - **Inside the ground** at that height: it climbs to the last solid block before open space. That block is the floor.
 - **In open space** at that height: it drops to the first solid block below. That block is the floor.
 
-Solid means the block has a collision box: netherrack, soul sand, nylium, basalt, stone, slabs, and waterlogged blocks. Air, plants, fungi, roots, vines, fire and thin snow are open space, and the search passes through them.
+Solid means the block has a collision box: netherrack, soul sand, nylium, basalt, stone, slabs, and waterlogged blocks. Air, lava, water, plants, fungi, roots, vines, fire and thin snow are open space, and the search passes through them. So a column over a lava lake or the sea settles on the floor under the liquid, and the liquid stays: wherever one of the piece's air blocks would land in lava or water, nothing is placed.
 
 Every block of the column then moves by the same amount, so the piece's bottom layer lands on the floor and everything above it keeps its height above that layer. Block entities keep their contents, and entities (armor stands, item frames) move with the column they are in.
 
@@ -60,8 +60,7 @@ Every block of the column then moves by the same amount, so the piece's bottom l
 
 A column places nothing (blocks and entities) when:
 
-- its floor is under lava or water, or the search meets lava or water first. Nothing floats on a lava lake or sinks into one,
-- no floor is found within `search_range`, for example over a deep drop or inside a thick wall,
+- no floor is found within `search_range`, for example over a deep drop, over lava or water deeper than that, or inside a thick wall,
 - the search would cross the dimension's logical height. In the Nether this keeps every search under the bedrock roof.
 
 A piece placed above the logical height (on top of the Nether roof) is left exactly as placed.
@@ -69,6 +68,7 @@ A piece placed above the logical height (on top of the Nether roof) is left exac
 ## Setting up a structure
 
 - **Set `terrain_adaptation` to `none`.** The beard settings flatten the ground around the piece before it is placed, which leaves nothing to follow. Don't give these pieces an `enhanced_terrain_adaptation` either. In a structure that mixes pieces, the other pieces can keep theirs through the per-piece override.
+- **Keep it off the lava sea with `cannot_spawn_in_liquid: true`** on the Nether structure type. A spot with no land above the lava sea is then skipped instead of dropping the structure to Y 32 on the lava. See [Nether jigsaw structure](Nether-Jigsaw-Structure).
 - **Keep the projection `rigid`.** With `terrain_matching`, vanilla runs its own heightmap gravity after this processor and puts the piece back on the Nether roof.
 - **List it first** in the processor list, so later processors see the blocks where they end up.
 - **Jigsaw children** are placed where their jigsaw connects, as for any rigid piece, and then each child follows the floor near its own placement height.
