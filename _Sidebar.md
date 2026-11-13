@@ -21,6 +21,7 @@
 - [remove_floating_blocks](remove_floating_blocks_processor)
 - [random_replace_with_properties](random_replace_with_properties_processor)
 - [super_gravity](super_gravity_processor)
+- [follow_floor](follow_floor_processor)
 
 **Advanced**
 - [Replacing vanilla structures](Replacing-Vanilla-Structures)

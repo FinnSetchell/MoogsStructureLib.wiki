@@ -1,6 +1,6 @@
 # Structure Processors
 
-MSL ships ten structure processors that plug into a template pool's `processors` list. They cover the jobs vanilla processors don't: setting up spawners and vaults, equipping armor stands, cleaning up floating blocks left by loose builds, filling with water, and so on.
+MSL ships eleven structure processors that plug into a template pool's `processors` list. They cover the jobs vanilla processors don't: setting up spawners and vaults, equipping armor stands, cleaning up floating blocks left by loose builds, filling with water, and so on.
 
 They register under the vanilla `worldgen/processor_list` system, so you attach them like any other processor list.
 
@@ -31,7 +31,7 @@ And define the list at `data/<namespace>/worldgen/processor_list/barns/barn_proc
 }
 ```
 
-## The ten processors
+## The eleven processors
 
 | Processor | What it does |
 |---|---|
@@ -45,10 +45,11 @@ And define the list at `data/<namespace>/worldgen/processor_list/barns/barn_proc
 | [`remove_floating_blocks_processor`](remove_floating_blocks_processor) | Clears blocks left unsupported after placement. |
 | [`random_replace_with_properties_processor`](random_replace_with_properties_processor) | Randomly swaps one block for another, keeping its blockstate properties. |
 | [`super_gravity_processor`](super_gravity_processor) | Re-seats blocks onto the terrain height in their own column. |
+| [`follow_floor_processor`](follow_floor_processor) | Moves each column onto the floor near the piece. Like `terrain_matching`, but works in the Nether, in caves and under overhangs. |
 
 ## Ordering
 
-Processors run in list order, so put terrain-shaping ones (`super_gravity`, `pillar`) before ones that fill or clean up (`flood_with_water`, `remove_floating_blocks`), and put randomizers (`spawner_randomizing`, `equip_armor_stand`) anywhere before they matter.
+Processors run in list order, so put terrain-shaping ones (`follow_floor`, `super_gravity`, `pillar`) before ones that fill or clean up (`flood_with_water`, `remove_floating_blocks`), and put randomizers (`spawner_randomizing`, `equip_armor_stand`) anywhere before they matter.
 
 ## See also
 
