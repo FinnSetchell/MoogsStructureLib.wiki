@@ -22,6 +22,8 @@
 - [random_replace_with_properties](random_replace_with_properties_processor)
 - [super_gravity](super_gravity_processor)
 - [follow_floor](follow_floor_processor)
+- [rail_slope](rail_slope_processor)
+- [rail_rotation](rail_rotation_processor)
 
 **Advanced**
 - [Replacing vanilla structures](Replacing-Vanilla-Structures)
