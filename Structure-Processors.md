@@ -39,7 +39,7 @@ And define the list at `data/<namespace>/worldgen/processor_list/barns/barn_proc
 | [`spawner_randomizing_processor`](spawner_randomizing_processor) | Fills a mob spawner from a weighted entity list, with optional per-entry NBT. |
 | [`trial_spawner_randomizing_processor`](trial_spawner_randomizing_processor) | Writes a chosen trial-spawner config into placed trial spawners, with ominous variant support. |
 | [`vault_randomizing_processor`](vault_randomizing_processor) | Assigns a loot table and key item to a vault, auto-picking the ominous loot table on ominous vaults. |
-| [`equip_armor_stand_processor`](equip_armor_stand_processor) | Equips armor stands from a weighted list of armor sets, with per-item enchantments and trims. Fabric only at present. |
+| [`equip_armor_stand_processor`](equip_armor_stand_processor) | Equips armor stands from a weighted list of armor sets, with per-item enchantments and trims. |
 | [`close_off_fluid_sources_processor`](close_off_fluid_sources_processor) | Turns fluid source blocks next to the structure into solid blocks, so lava or water cannot leak in. |
 | [`flood_with_water_processor`](flood_with_water_processor) | Fills the inside of the piece with water up to a fixed height. |
 | [`remove_floating_blocks_processor`](remove_floating_blocks_processor) | Clears blocks left unsupported after placement. |

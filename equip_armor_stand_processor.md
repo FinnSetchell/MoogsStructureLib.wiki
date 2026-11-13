@@ -4,7 +4,7 @@ Equips armor stands as a structure is placed, rolling one armor set per stand fr
 
 Built on MSL's [entity processor framework](Entity-Processor-Framework), which is ported and adapted from [YUNG's API](https://github.com/YUNG-GANG/YUNGs-API).
 
-> **Fabric only at the moment.** On NeoForge this processor silently does nothing and armor stands generate unequipped. The datapack side is fine, so a structure authored for it will work once that is fixed. See [entity processor framework](Entity-Processor-Framework) for detail.
+Works on Fabric, Forge and NeoForge. On Fabric with Minecraft 1.21.6 to 1.21.8 it needs MSL 3.4.3 or newer; older versions left the stands unequipped there.
 
 ## Minimal example
 
