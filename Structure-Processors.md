@@ -46,6 +46,7 @@ And define the list at `data/<namespace>/worldgen/processor_list/barns/barn_proc
 | [`random_replace_with_properties_processor`](random_replace_with_properties_processor) | Randomly swaps one block for another, keeping its blockstate properties. |
 | [`super_gravity_processor`](super_gravity_processor) | Re-seats blocks onto the terrain height in their own column. |
 | [`rail_slope_processor`](rail_slope_processor) | Turns straight rails on terrain-matched pieces into slopes where the ground rises one block. |
+| [`rail_rotation_processor`](rail_rotation_processor) | Stops flat rails in pieces turned 180 degrees lying across the track (up to 1.21.5). MSL adds it to its own structures automatically. |
 
 ## Ordering
 

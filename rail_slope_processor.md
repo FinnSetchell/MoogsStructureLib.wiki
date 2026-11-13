@@ -48,7 +48,7 @@ For every straight rail (rail, powered rail, detector rail, activator rail), it 
 
 Curved rails are left alone, since they can't slope.
 
-It also makes sure the rails it handles point the right way after the piece is turned. On some versions the game turns a flat straight rail sideways when its piece is rotated 180 degrees (regular rails up to 1.20.1; powered, activator and detector rails up to 1.21.5). This processor works out each rail's final shape itself, so its rails come out right on every version. Rails in pieces without it still get the game's behaviour.
+Its rails also point the right way after the piece is turned, on every version. In MSL's own structure types, [`rail_rotation_processor`](rail_rotation_processor) does this for every rail. Anywhere else, this processor does it for its own rails.
 
 ## Gotchas
 
