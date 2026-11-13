@@ -45,6 +45,7 @@ And define the list at `data/<namespace>/worldgen/processor_list/barns/barn_proc
 | [`remove_floating_blocks_processor`](remove_floating_blocks_processor) | Clears blocks left unsupported after placement. |
 | [`random_replace_with_properties_processor`](random_replace_with_properties_processor) | Randomly swaps one block for another, keeping its blockstate properties. |
 | [`super_gravity_processor`](super_gravity_processor) | Re-seats blocks onto the terrain height in their own column. |
+| [`rail_slope_processor`](rail_slope_processor) | Turns straight rails on terrain-matched pieces into slopes where the ground rises one block. |
 
 ## Ordering
 
