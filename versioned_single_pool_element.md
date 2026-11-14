@@ -33,7 +33,8 @@ From MBS, where a well was rebuilt for the 1.21.9 block changes:
 | `location` | resource location | no | The fallback, used when no range matches. See gotchas. |
 | `locations` | object | no | Version range to file. |
 | `override_liquid_settings` | string | no | Same as vanilla. |
-| `enhanced_terrain_adaptation` | object | no | Per-element terrain adaptation override. |
+| `enhanced_terrain_adaptation` | object or `"none"` | no | Per-element terrain adaptation override. See [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation#per-piece-overrides). |
+| `adaptation_area` | object | no | Limits enhanced terrain adaptation to some of the piece's columns, and can make the rest follow the ground. Needs `"projection": "rigid"`. See [Adaptation areas](Enhanced-Terrain-Adaptation#adaptation-areas). MSL 3.6.0 and newer. |
 
 You must give `location`, `locations`, or both. Giving neither throws at load.
 

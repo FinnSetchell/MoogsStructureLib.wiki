@@ -93,5 +93,6 @@ MSL's land searches and vanilla's heightmaps look at one column of the terrain, 
 
 ## See also
 
+- [Adaptation areas](Enhanced-Terrain-Adaptation#adaptation-areas): `outside_follows_ground` uses this processor for every column outside a rigid core, so you don't list it yourself.
 - [Structure Processors](Structure-Processors) overview.
 - [`super_gravity_processor`](super_gravity_processor) for settling onto a heightmap, such as the ocean floor.
