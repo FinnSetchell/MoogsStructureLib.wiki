@@ -65,6 +65,16 @@ A column places nothing (blocks and entities) when:
 
 A piece placed above the logical height (on top of the Nether roof) is left exactly as placed.
 
+## When the whole piece is left out
+
+MSL's land searches and vanilla's heightmaps look at one column of the terrain, before caves are carved, so a structure can be given a lone ledge over open space, or a ledge that a cave later cuts away. Following the floor there would leave a few stray columns standing, so a piece is left out completely (blocks and entities) when more than half of its visible columns would have no floor within `search_range`.
+
+- Only the columns where the piece has a block other than air count. Air in the template doesn't.
+- A piece that is only partly over a hollow, a drop or a cave is placed as usual, leaving out just the columns with no floor.
+- The decision is made from the terrain before carving with the caves' own record of what they cut taken out, never from the blocks in the world. So every chunk the piece covers gives the same answer whatever order the chunks generate in, and plants, ores or other structures already placed nearby don't change it.
+- It is only made for pieces no more than two chunks across in each direction. Wider pieces keep the column-by-column behaviour.
+- `/locate` still finds a structure that was left out this way, as structure spots are chosen before caves are carved.
+
 ## Setting up a structure
 
 - **Set `terrain_adaptation` to `none`.** The beard settings flatten the ground around the piece before it is placed, which leaves nothing to follow. Don't give these pieces an `enhanced_terrain_adaptation` either. In a structure that mixes pieces, the other pieces can keep theirs through the per-piece override.
