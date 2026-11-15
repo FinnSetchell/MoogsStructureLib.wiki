@@ -56,14 +56,14 @@ A preset is one named bundle of replacements, shown to the player as a single to
 | `name` | string | no | the `id` | Label in the config screen. |
 | `description` | string | no | empty | Shown under the toggle. Say what changes, in the player's terms. |
 | `default_enabled` | boolean | no | `false` | Whether the preset starts on. |
-| `replacements` | array | no | | The structures this preset swaps. Usually one. |
+| `replacements` | array | no | | The structures this preset swaps. Usually one; see [Several replacements for one structure](#several-replacements-for-one-structure). |
 
 ### replacements
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `vanilla_key` | string | yes | Short key naming this replacement. Processors and placements refer to it as `modid` plus `vanilla_key`, never by structure id. |
-| `vanilla_structure` | resource location | yes | The structure that stops generating while the preset is on. |
+| `vanilla_structure` | resource location | yes | The structure that stops generating while the preset is on. Any structure id works, another mod's included; one that isn't registered (its mod isn't installed) simply never matches. |
 | `replacement_structure` | resource location | no | The structure standing in for it. Leave it out and the vanilla structure is still cancelled, but nothing is aliased, redirected or mirrored, because there is nothing to alias to. |
 | `options` | object | no | Per-replacement fidelity switches. See below. |
 
@@ -81,6 +81,14 @@ Every option defaults to `true`, and the whole block is optional, so a manifest 
 | `mirror_tags` | `true` | Every structure tag listing the vanilla structure also lists the replacement, so tag-keyed mod code and biome modifiers still match. This one only updates on a reload; see below. |
 
 An unrecognised key inside `options` logs one warning naming the mod, the preset and the key, and is ignored.
+
+### Several replacements for one structure
+
+A vanilla structure can have more than one replacement, in one preset or from several mods. None of this depends on the order the mods load in.
+
+- **Several in one preset.** MFR replaces `minecraft:fortress` with its intact, damaged and ruined fortresses, as three replacements with their own `vanilla_key`s. `/locate` and explorer maps find the nearest of the three, and each one counts as the vanilla structure for advancements, spawns and tags.
+- **Two mods on the same structure.** MNS and MFR both replace `minecraft:fortress`. The vanilla fortress stops while either preset is on, and every active replacement stands in for it.
+- **A replacement that is itself replaced.** A structure that another active preset replaces never generates, so it is left out of the aliases: searches, spawns and tags never point at it. MFR's preset also lists `mns:mega_fortress` as a `vanilla_structure`, with `mfr:intact_fortress` as its replacement and every option off. With MFR's preset on, the mega fortress doesn't generate, `/locate minecraft:fortress` leads only to MFR's fortresses, and `/locate mns:mega_fortress` prints a message naming what replaced it. Turn MFR's preset off and the mega fortress is back.
 
 ## How the player turns it on
 
