@@ -125,6 +125,13 @@ If not specified, uses the `start_height` value directly.
 
 Prevents the structure from spawning if there is liquid at the sampled point. It checks a single column at the middle of the start chunk, not the whole chunk.
 
+### `fully_submerged`
+**Type:** Boolean  
+**Default:** `false`  
+**Example:** `true`
+
+For structures on the sea floor. The structure is only placed where every piece stays under at least one layer of sea water: the top of every piece must be at least two blocks below the dimension's sea level (Y 61 or lower in a normal Overworld). A spot where any piece would reach the surface is skipped, so nothing pokes out of the water in shallow seas. With `burying_type` `LOWEST_CORNER` or `LOWEST_SIDE`, which already sink a sea-floor structure until it fits under the sea, it is sunk one block deeper so a layer of water covers it, rather than skipped. The check uses each piece's whole bounding box, after `burying_type` has moved the structure, and it is made while the spot is chosen, so `/locate` and maps never point at a skipped spot. Only `moogs_structures:moogs_structures_generic_jigsaw_structure` reads it. Leave it off for ships and other structures that are meant to float or stand above the water.
+
 ### `terrain_height_radius_check`
 **Type:** Integer (1-100)  
 **Example:** `1`
@@ -385,6 +392,7 @@ Most common pattern for overworld structures:
 ### Underwater Structures
 For ocean structures:
 - `project_start_to_heightmap: "OCEAN_FLOOR_WG"`
+- `fully_submerged: true` so the structure never sticks out of shallow water
 - `y_allowance` to restrict depth
 - Appropriate biome tags for ocean biomes
 
