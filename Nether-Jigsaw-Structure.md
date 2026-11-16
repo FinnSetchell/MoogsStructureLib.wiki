@@ -148,11 +148,10 @@ roof or leaves `y_allowance`, the structure isn't placed at that spot. A hanging
 spot is picked, so `/locate` never offers such a spot. `y_allowance` is applied to the whole structure after it is hung,
 never to pieces while they are laid out. Pieces are placed rigidly: give them `"projection": "rigid"`.
 
-**Caves cut later.** The spot is chosen from the terrain before the Nether's cave carvers run, so a cave tunnel can
-cut away the rock right above part of a rigid piece. In testing that happened to about 1 in 6 hanging structures,
-mostly at an edge. About 1 in 16 were left touching the rock at only a few blocks or none. Wide pieces are hit more
-often than small ones. Pieces that use [`follow_ceiling_processor`](follow_ceiling_processor) aren't affected, as it
-reads what the carvers cut and climbs to the rock that is really there.
+**Caves leave the rock above.** The spot is chosen from the terrain before the cave carvers run, so MSL keeps the
+carvers out of the 3 rows right above each piece of a hanging structure, inside that piece's footprint. A cave tunnel
+can still pass close by, but never cuts away the rock a piece hangs from. Nothing else about the caves changes, and
+chunks without a hanging structure carve exactly as before.
 
 ### Filling the gap to an uneven ceiling
 
