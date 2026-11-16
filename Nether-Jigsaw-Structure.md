@@ -43,8 +43,8 @@ Nether only:
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `land_search_direction` | string | **yes** | | `HIGHEST_LAND`, `LOWEST_LAND` or `FIXED_HEIGHT`. Uppercase. |
-| `ledge_offset_y` | int | no | `0` | 0 to 100. Lifts the structure off the ledge it landed on. Cannot be negative. |
+| `land_search_direction` | string | **yes** | | `HIGHEST_LAND`, `LOWEST_LAND`, `FIXED_HEIGHT` or `CEILING`. Uppercase. |
+| `ledge_offset_y` | int | no | `0` | 0 to 100. Lifts the structure off the ledge it landed on. With `CEILING` it sets the top that many blocks up into the rock. Cannot be negative. |
 | `burying_type` | string | no | | Only `LOWEST_CORNER`, and only with `HIGHEST_LAND` or `LOWEST_LAND`. See below. |
 | `enhanced_terrain_adaptation` | object | no | | See [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation). |
 
@@ -57,6 +57,7 @@ Required, and the values are uppercase. Lowercase is rejected at load.
 | `HIGHEST_LAND` | Scans down from well below the nether roof for the first solid block with air above it. | An offset added to the block it found. |
 | `LOWEST_LAND` | Scans up from just above sea level for the first solid block with clear space above. | An offset added to the block it found. |
 | `FIXED_HEIGHT` | No scan. Places the structure at the height you give. | The absolute world Y of the start piece's lowest layer. |
+| `CEILING` | Hangs the structure from the highest ceiling it fits under. See [Hanging from ceilings](#hanging-from-ceilings). | An offset added after the search, like the land searches. Leave it at 0. |
 
 `FIXED_HEIGHT` is for structures that must sit at a known Y regardless of terrain, like the mega fortress above at Y 19.
 
@@ -98,6 +99,89 @@ usual. (MSL 4.0.0. Before that the field was ignored on this type.)
 It works with `HIGHEST_LAND` and `LOWEST_LAND`, which it searches with at each corner. The regular jigsaw structure's
 other burying types, and `LOWEST_CORNER` with `FIXED_HEIGHT`, are refused at load with a message saying why.
 
+## Hanging from ceilings
+
+`"land_search_direction": "CEILING"` hangs a structure from the roof of a cave: cages on chains, lanterns,
+stalactites, hanging ruins. The start piece is placed top first, its top row right under the rock. (MSL 4.1.0.)
+
+```json
+{
+  "type": "moogs_structures:moogs_structures_generic_nether_jigsaw_structure",
+  "start_pool": "mns:hanging_cage/start_pool",
+  "size": 0,
+  "biomes": "#minecraft:is_nether",
+  "land_search_direction": "CEILING",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "start_height": { "absolute": 0 }
+}
+```
+
+How it picks the spot:
+
+- It reads the terrain before caves are carved, like the land searches, so the spot only depends on the seed and is
+  the same whatever order chunks generate in.
+- It scans down the start piece's middle column from just under the bedrock roof for rock with air under it, and
+  looks at the start piece's four top corners too. The structure hangs from the **highest** of those five ceilings,
+  so no corner of its top hangs in the air. Where the ceiling is lower, the top is set into the rock.
+- That ceiling only counts if, in all five columns, every row of the start piece under the rock is air (never lava,
+  water or the floor) and every row set into the rock is rock, not a thin shelf with a cave above it. If not, the
+  scan carries on down to the next ceiling, for example under a floating island.
+- No ceiling fits: the structure doesn't spawn there, and `/locate` moves on. There is no fallback height.
+- Its top never goes above the dimension's top minus 6 (Y 122 in the Nether), so it stays out of the bedrock roof
+  whatever `ledge_offset_y` says.
+
+The other fields with `CEILING`:
+
+| Field | With `CEILING` |
+|---|---|
+| `ledge_offset_y` | Sets the top that many blocks up into the rock. 0 = the top row sits just under the ceiling. |
+| `cannot_spawn_in_liquid` | `false`: it may hang over the lava sea or a lava lake. `true`: only where the air under it ends on solid ground (judged from the terrain, so a lava pool a basalt delta adds later can still end up under it). It never hangs *in* liquid either way. |
+| `y_allowance` | Skips spots where the start piece would leave the range, instead of sliding it (that would pull it off the ceiling). |
+
+Jigsaw children stay where they connect, and each one is checked too once the structure is hung: at its middle and
+four corners, the rows under any rock it is set into must be air (never lava, water or the floor), and with
+`cannot_spawn_in_liquid: true` the air under it must end on solid ground. Only the ceiling can hold a child: any part
+of it lower than the start piece's bottom row has to be in open air, and a child buried in rock all the way down
+doesn't count as hanging. If any piece fails, reaches into the bedrock
+roof or leaves `y_allowance`, the structure isn't placed at that spot. A hanging structure is laid out as soon as its
+spot is picked, so `/locate` never offers such a spot. `y_allowance` is applied to the whole structure after it is hung,
+never to pieces while they are laid out. Pieces are placed rigidly: give them `"projection": "rigid"`.
+
+**Caves cut later.** The spot is chosen from the terrain before the Nether's cave carvers run, so a cave tunnel can
+cut away the rock right above part of a rigid piece. In testing that happened to about 1 in 6 hanging structures,
+mostly at an edge. About 1 in 16 were left touching the rock at only a few blocks or none. Wide pieces are hit more
+often than small ones. Pieces that use [`follow_ceiling_processor`](follow_ceiling_processor) aren't affected, as it
+reads what the carvers cut and climbs to the rock that is really there.
+
+### Filling the gap to an uneven ceiling
+
+The corners keep the top's edges touching rock, but a ceiling can still dip and rise between them. To fill rock
+between the top and the ceiling across the whole piece, and clear rock around its upper part, use
+[Enhanced terrain adaptation](Enhanced-Terrain-Adaptation) upside down: set `bottom_offset` to the piece's height,
+which moves the split to the top of the piece, then bury above it and carve below it. For a piece 4 blocks tall:
+
+```json
+"enhanced_terrain_adaptation": {
+  "kernel_size": 7,
+  "kernel_distance": 6,
+  "top": "bury",
+  "bottom": "carve",
+  "bottom_offset": 4.0
+}
+```
+
+### Hugging a bumpy ceiling
+
+For loose pieces (stalactite fields, hanging roots, rows of chains), give the pool element a
+[`follow_ceiling_processor`](follow_ceiling_processor): each column then moves up or down so its top row sits just
+under the rock right above it, instead of the whole piece hanging level.
+
+### Chains up to the ceiling
+
+A [pillar processor](pillar_processor) with `"direction": "up"` grows chains (or anything else) from a marker block
+up to the rock above, for pieces that hang lower than their top.
+
 ## Basalt and delta suppression
 
 Nether basalt columns and basalt delta blobs will happily generate inside your structure. Two structure tags stop that:
@@ -123,10 +207,10 @@ These work on any structure, not only MSL's types.
 
 - **Three fields from the regular jigsaw structure do nothing here.** `project_start_to_heightmap`, `terrain_height_radius_check` and `allowed_terrain_height_range` are not read by the nether type, and writing them produces no error. Terrain flatness gating in particular is not available, so do not try to gate a nether structure that way. `burying_type` is read, but only as `LOWEST_CORNER` (see above).
 - **`size` is branching depth, not a piece count.** A `size` of 128 permits a chain 128 pieces deep from the start, and the finished structure can hold far more pieces than that. `size: 0` places the start piece alone.
-- **`y_allowance` clamps rather than rejects.** On the nether type it slides the structure to fit the range instead of cancelling it. If the range is shorter than the structure is tall, it ends up above `max_y_allowed`, though never into the roof.
+- **`y_allowance` clamps rather than rejects.** On the nether type it slides the structure to fit the range instead of cancelling it. If the range is shorter than the structure is tall, it ends up above `max_y_allowed`, though never into the roof. `CEILING` is the exception: it skips the spot instead.
 - **`pools_that_ignore_boundaries` matches the pool's `fallback` id.** Listing the pool a jigsaw block points at does nothing. List the id in that pool's `fallback` field instead.
 - **`max_distance_from_center` is horizontal only.** Vertical sprawl is fixed at 120 below and 180 above the start piece and cannot be configured.
-- `ledge_offset_y` only goes up. There is no way to sink a structure with it.
+- `ledge_offset_y` only goes up. There is no way to sink a structure with it. (With `CEILING`, up is into the rock.)
 
 ## See also
 
