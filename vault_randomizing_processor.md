@@ -2,7 +2,7 @@
 
 Sets the loot table and key item on a placed vault, and clears the runtime state so the vault generates unopened. Use it to give vaults in your structures their own rewards without baking loot table ids into every NBT, and to keep one processor list shared across a set of rooms.
 
-Requires MC 1.21 or later. The processor is not registered on the 1.20 branches.
+Requires MC 1.21 or later. The processor is not registered on 1.20.x.
 
 ## Minimal example
 
