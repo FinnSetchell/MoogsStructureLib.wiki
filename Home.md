@@ -35,5 +35,10 @@ Worked examples, taken from [MoogsVoyagerStructures](https://github.com/Moog-s-M
 
 ## Getting help
 
-- [Discord](https://discord.gg/S5nffJbuvA)
+- [Discord](https://moogsmods.com/discord)
 - [Issues on GitHub](https://github.com/FinnSetchell/MoogsStructureLib/issues)
+
+## Credits:
+
+This wiki is maintained and edited by Claude and reviewed manually by Finn. It may contain errors or outdated information.
+If you have any questions or need help, ask in the [Discord](https://moogsmods.com/discord).
