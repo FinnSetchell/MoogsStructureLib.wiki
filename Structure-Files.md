@@ -220,7 +220,7 @@ How the structure adapts to terrain. Common values:
 
 These fields are only available for `moogs_structures:moogs_structures_generic_nether_jigsaw_structure`:
 
-Note that the reverse is also true: `project_start_to_heightmap`, `terrain_height_radius_check`, `allowed_terrain_height_range` and `burying_type` are **not** read by the nether type. Writing them there produces no error and no effect. See [Nether jigsaw structures](Nether-Jigsaw-Structure).
+Note that the reverse is also true: `project_start_to_heightmap`, `terrain_height_radius_check` and `allowed_terrain_height_range` are **not** read by the nether type. Writing them there produces no error and no effect. `burying_type` is read there only as `LOWEST_CORNER`. See [Nether jigsaw structures](Nether-Jigsaw-Structure).
 
 ### `land_search_direction`
 **Type:** String  

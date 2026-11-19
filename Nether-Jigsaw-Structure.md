@@ -45,6 +45,7 @@ Nether only:
 |---|---|---|---|---|
 | `land_search_direction` | string | **yes** | | `HIGHEST_LAND`, `LOWEST_LAND` or `FIXED_HEIGHT`. Uppercase. |
 | `ledge_offset_y` | int | no | `0` | 0 to 100. Lifts the structure off the ledge it landed on. Cannot be negative. |
+| `burying_type` | string | no | | Only `LOWEST_CORNER`, and only with `HIGHEST_LAND` or `LOWEST_LAND`. See below. |
 | `enhanced_terrain_adaptation` | object | no | | See [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation). |
 
 ## land_search_direction
@@ -64,6 +65,38 @@ When a land search finds no land above the lava sea, the structure drops to sea 
 looks for land at the start piece's column, the same search placement makes. With `FIXED_HEIGHT` it skips spots where
 the given height is in lava or water. (MSL 3.5.0. Before, the check read the top of the column, which in the Nether is
 the roof, so it never stopped anything.)
+
+## Staying under the roof
+
+The Nether's bedrock roof fills Y 123 to 127. No part of a nether structure goes above Y 122, every jigsaw piece
+included, so nothing breaks through the roof or shows above it. (MSL 4.0.0.)
+
+- A structure that fits where the search puts it stays exactly there.
+- One that would reach above Y 122 goes on land in its column low enough for all of it to fit. If there is none, it is
+  lowered into its land until it fits. `FIXED_HEIGHT` structures are lowered the same way.
+- The roof wins over `min_y_allowed`.
+- A `FIXED_HEIGHT` structure whose `start_height` puts its start piece above Y 122 is taken to be built in or on the
+  roof on purpose, and is left where it is.
+- This only happens where the terrain has a roof. In the End and the Overworld nothing changes.
+
+The height that counts is the whole structure's, from the bottom of the start piece to the top of the highest piece, so
+a tall stack of jigsaw pieces on a short start piece is caught too.
+
+## burying_type
+
+`"burying_type": "LOWEST_CORNER"` runs the land search under each corner of the start piece instead of under its
+middle, and the structure goes on the lowest of the four, so no corner hangs over a drop. The higher corners end up
+buried in the ground. A corner with no land under it is left out, and with none at any corner the middle is used as
+usual. (MSL 4.0.0. Before that the field was ignored on this type.)
+
+```json
+"land_search_direction": "HIGHEST_LAND",
+"burying_type": "LOWEST_CORNER",
+"start_height": { "absolute": 0 }
+```
+
+It works with `HIGHEST_LAND` and `LOWEST_LAND`, which it searches with at each corner. The regular jigsaw structure's
+other burying types, and `LOWEST_CORNER` with `FIXED_HEIGHT`, are refused at load with a message saying why.
 
 ## Basalt and delta suppression
 
@@ -88,9 +121,9 @@ These work on any structure, not only MSL's types.
 
 ## Gotchas
 
-- **Four fields from the regular jigsaw structure do nothing here.** `project_start_to_heightmap`, `terrain_height_radius_check`, `allowed_terrain_height_range` and `burying_type` are not read by the nether type, and writing them produces no error. Terrain flatness gating in particular is not available, so do not try to gate a nether structure that way.
+- **Three fields from the regular jigsaw structure do nothing here.** `project_start_to_heightmap`, `terrain_height_radius_check` and `allowed_terrain_height_range` are not read by the nether type, and writing them produces no error. Terrain flatness gating in particular is not available, so do not try to gate a nether structure that way. `burying_type` is read, but only as `LOWEST_CORNER` (see above).
 - **`size` is branching depth, not a piece count.** A `size` of 128 permits a chain 128 pieces deep from the start, and the finished structure can hold far more pieces than that. `size: 0` places the start piece alone.
-- **`y_allowance` clamps rather than rejects.** On the nether type it slides the structure to fit the range instead of cancelling it. If the range is shorter than the structure is tall, it ends up above `max_y_allowed`.
+- **`y_allowance` clamps rather than rejects.** On the nether type it slides the structure to fit the range instead of cancelling it. If the range is shorter than the structure is tall, it ends up above `max_y_allowed`, though never into the roof.
 - **`pools_that_ignore_boundaries` matches the pool's `fallback` id.** Listing the pool a jigsaw block points at does nothing. List the id in that pool's `fallback` field instead.
 - **`max_distance_from_center` is horizontal only.** Vertical sprawl is fixed at 120 below and 180 above the start piece and cannot be configured.
 - `ledge_offset_y` only goes up. There is no way to sink a structure with it.
