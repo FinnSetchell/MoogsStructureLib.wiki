@@ -46,6 +46,8 @@ Nether only:
 | `land_search_direction` | string | **yes** | | `HIGHEST_LAND`, `LOWEST_LAND`, `FIXED_HEIGHT` or `CEILING`. Uppercase. |
 | `ledge_offset_y` | int | no | `0` | 0 to 100. Lifts the structure off the ledge it landed on. With `CEILING` it sets the top that many blocks up into the rock. Cannot be negative. |
 | `burying_type` | string | no | | Only `LOWEST_CORNER`, and only with `HIGHEST_LAND` or `LOWEST_LAND`. See below. |
+| `min_footprint_in_liquid` | number | no | | 0 to 1. Only spawns where at least this share of the start piece sits in or on lava or water. See [Liquid under the start piece](#liquid-under-the-start-piece). |
+| `max_footprint_in_liquid` | number | no | | 0 to 1. Only spawns where no more than this share does. No less than `min_footprint_in_liquid`. |
 | `enhanced_terrain_adaptation` | object | no | | See [Enhanced terrain adaptation](Enhanced-Terrain-Adaptation). |
 
 ## land_search_direction
@@ -98,6 +100,38 @@ usual. (MSL 4.0.0. Before that the field was ignored on this type.)
 
 It works with `HIGHEST_LAND` and `LOWEST_LAND`, which it searches with at each corner. The regular jigsaw structure's
 other burying types, and `LOWEST_CORNER` with `FIXED_HEIGHT`, are refused at load with a message saying why.
+
+## Liquid under the start piece
+
+`min_footprint_in_liquid` and `max_footprint_in_liquid` judge how much of the start piece sits in or on liquid
+where it ends up: a bridge that should only stand in lava lakes, or a hut that should keep off them. (MSL 4.1.0.)
+
+```json
+{
+  "type": "moogs_structures:moogs_structures_generic_nether_jigsaw_structure",
+  "start_pool": "mns:bridge_1_start_pool",
+  "size": 1,
+  "biomes": "#minecraft:is_nether",
+  "land_search_direction": "LOWEST_LAND",
+  "min_footprint_in_liquid": 0.75,
+  "y_allowance": { "min_y_allowed": 30, "max_y_allowed": 32 },
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "start_height": { "absolute": 0 }
+}
+```
+
+- MSL reads an even grid of columns over the start piece, edges and corners included, at most 5 a side. A column
+  counts as liquid when the start piece's bottom row there, or the row under it, is lava or water. So a piece set
+  down in a lava lake counts, one floating on the lake counts, and one in the rock beside the lake doesn't.
+- It is judged where placement puts the piece, after the land search and `y_allowance`.
+- It reads the terrain before caves are carved, so the answer only depends on the seed.
+- A spot that fails is skipped, and `/locate` and maps move on to one that passes.
+- Only the start piece is judged, not its jigsaw children.
+- Fewer spots pass, so a structure with `min_footprint_in_liquid` turns up less often. Lower its structure set's
+  spacing to make up for it.
+- On the regular jigsaw structure, `max_footprint_in_liquid` reads the top of each column instead, which in the
+  Nether is the bedrock roof. That's why the Nether type reads it at the piece's bottom row.
 
 ## Hanging from ceilings
 
