@@ -204,12 +204,6 @@ which moves the split to the top of the piece, then bury above it and carve belo
 }
 ```
 
-### Hugging a bumpy ceiling
-
-For loose pieces (stalactite fields, hanging roots, rows of chains), give the pool element a
-[`follow_ceiling_processor`](follow_ceiling_processor): each column then moves up or down so its top row sits just
-under the rock right above it, instead of the whole piece hanging level.
-
 ### Chains up to the ceiling
 
 A [pillar processor](pillar_processor) with `"direction": "up"` grows chains (or anything else) from a marker block
